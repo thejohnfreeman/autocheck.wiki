@@ -24,5 +24,5 @@ The purpose of QuickCheck is to test such properties with a set of randomly-gene
 The rest of this documentation follows some conventions:
 
 - Concepts are capitalized, proper nouns, e.g., [[Arbitrary]].
-- Function and type names are formatted as code, e.g., `[[check]]` or `[[arbitrary]]`.
+- Function and type names are lowercase and formatted as code, e.g., `[[check]]` or `[[arbitrary]]`.
 - Template type parameters model the concepts after which they are named, if any.
