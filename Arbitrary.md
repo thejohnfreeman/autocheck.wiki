@@ -2,6 +2,14 @@ Arbitrary is the name (borrowed from QuickCheck) of the concept for test case ge
 
 ## Arbitrary
 
+```c++
+concept Arbitrary {
+  public:
+    typedef ... result_type;
+    bool operator() (value<result_type>& args);
+};
+```
+
 - `typedef ... result_type;` The type of the test case. Must be a [`std::tuple`](http://en.cppreference.com/w/cpp/utility/tuple).
 
 - `bool operator() (value<result_type>& args);`
