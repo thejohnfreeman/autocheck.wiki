@@ -4,9 +4,8 @@ Arbitrary is the name (borrowed from QuickCheck) of the concept for test case ge
 
 ```c++
 concept Arbitrary {
-  public:
-    typedef ... result_type;
-    bool operator() (value<result_type>& args);
+  typedef ... result_type;
+  bool operator() (value<result_type>& args);
 };
 ```
 
