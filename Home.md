@@ -26,3 +26,13 @@ The rest of this documentation follows some conventions:
 - Concepts are capitalized, proper nouns, e.g., [[Arbitrary]].
 - Function and type names are lowercase and formatted as code, e.g., `[[check]]` or `[[arbitrary]]`.
 - Template type parameters model the concepts after which they are named, if any.
+
+
+## Primary Components
+
+- `[[check]]`
+- [[Arbitrary]]
+- [[Generator]]
+- [[Distribution]]
+- [[Classifier]]
+- [[Reporter]]
