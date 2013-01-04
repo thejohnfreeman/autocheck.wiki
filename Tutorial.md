@@ -162,3 +162,28 @@ concept Generator {
 };
 ```
 
+We can easily write a custom generator for sorted vectors:
+
+```c++
+template <typename T>
+struct ordered_list_gen {
+  ac::generator<std::vector<T>> source;
+
+  typedef std::vector<T> result_type;
+
+  std::vector<T> operator() (size_t size) {
+    result_type xs(source(size));
+    std::sort(xs.begin(), xs.end());
+    return std::move(xs);
+  }
+};
+```
+
+```c++
+ac::check<int, std::vector<int>>(prop_insert_sorted_t(), 100,
+    ac::make_arbitrary(ac::generator<int>(), ordered_list_gen<int>()));
+```
+
+```
+OK, passed 100 tests.
+```
