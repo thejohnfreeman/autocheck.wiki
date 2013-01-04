@@ -24,8 +24,13 @@ The purpose of QuickCheck is to test such properties with a set of randomly-gene
 The rest of this documentation follows some conventions:
 
 - Concepts are capitalized, proper nouns, e.g., [[Arbitrary]].
-- Function and type names are lowercase and formatted as code, e.g., `[[check]]` or `[[arbitrary]]`.
+- Type and function names are lowercase and formatted as code, e.g., `[[check]]` or `[[arbitrary]]`.
 - Template type parameters model the concepts after which they are named, if any.
+- Several higher-order functions exist in this library. Any callable value (function pointer, function object, closure, etc.) can be passed. The parameter declarations for them will look like this:
+
+  ```c++
+return_type parameter_name(arg_type1, arg_type2)
+  ```
 
 
 ## Primary Components
