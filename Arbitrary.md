@@ -48,7 +48,7 @@ class arbitrary {
   Discards test cases that don't satisfy the premise. Returns `*this` to allow chaining.
 
 - `arbitrary& at_most(size_t discards);`
-  Limits the number of test cases that can be discarded. The default (upon construction) is no limit.
+  Limits the number of test cases that can be discarded. The default is 500.
 
 - `arbitrary& resize(size_t resizer(size_t));`
   Stores a function to transform the size passed to the component generators.
