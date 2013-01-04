@@ -1,4 +1,4 @@
-AutoCheck is a QuickCheck (and later, SmallCheck) clone for C++. 
+AutoCheck is a QuickCheck (and later, SmallCheck) clone for C++11. 
 
 ## Introduction
 
@@ -17,6 +17,16 @@ bool reverse_prop(const vector<T>& xs) {
 ```
 
 The purpose of QuickCheck is to test such properties with a set of randomly-generated test cases. After the property passes a certain number of tests, it succeeds, and the programmer can, with some level of confidence, presume it works in the general case. If it fails a test, the counterexample is printed to allow the programmer to investigate and debug. Test cases have a notion of *growth*: they start "small" and grow larger with the hope that the smallest counterexample will be found should the property fail.
+
+
+## Acknowledgements
+
+Besides the original authors of [QuickCheck](http://www.eecs.northwestern.edu/~robby/courses/395-495-2009-fall/quick.pdf), I want to thank two related projects for inspiration:
+
+- [QuickCheck++](http://software.legiasoft.com/quickcheck/)
+- [CppQuickCheck](https://github.com/grogers0/CppQuickCheck)
+
+I think I was able to make numerous improvements with C++11 features (lambdas, variadic templates, rvalue references), a more functional style, and an extensible architecture, but these two projects deserve credit.
 
 
 ## Notation
