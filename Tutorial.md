@@ -187,3 +187,12 @@ ac::check<int, std::vector<int>>(prop_insert_sorted_t(), 100,
 ```
 OK, passed 100 tests.
 ```
+
+AutoCheck provides its own such generator for sorted vectors:
+
+```
+ac::check<int, std::vector<int>>(prop_insert_sorted_t(), 100,
+    ac::make_arbitrary(ac::generator<int>(), ac::ordered_list<int>()));
+```
+
+AutoCheck also provides a few [[combinators | Generator]] to make it easier to build custom generators.
