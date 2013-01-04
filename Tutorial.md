@@ -100,7 +100,7 @@ Consider a function for inserting an element into a sorted vector:
 
 ```c++
 template <typename T>
-void insert_sorted(const T& x, std::vector<T>& xs) { ... }
+void insert_sorted(const T& x, std::vector<T>& xs);
 ```
 
 We can specify a property testing that the vector remains sorted after:
@@ -108,10 +108,10 @@ We can specify a property testing that the vector remains sorted after:
 ```c++
 struct prop_insert_sorted_t {
   template <typename T>
-  bool operator() (const T& x, std::vector<T>& xs) {                                                                 
+  bool operator() (const T& x, std::vector<T>& xs) {
     insert_sorted(x, xs);
-    return std::is_sorted(xs.begin(), xs.end());                                                                     
-  } 
+    return std::is_sorted(xs.begin(), xs.end());
+  }
 };  
 ```
 
@@ -131,3 +131,34 @@ arb.only_if(
       return std::is_sorted(xs.begin(), xs.end());
     });
 ```
+
+This still won't be quite satisfactory:
+
+```
+Arguments exhausted after 12 tests.
+```
+
+The output means all the tests passed, but we didn't hit our goal (100 tests passed) before hitting a threshold (500 tests discarded, by default). We can increase the threshold to accomodate:
+
+```c++
+arb.at_most(2000);
+```
+
+```
+Arguments exhausted after 15 tests.
+```
+
+This isn't helping much. What we really need is a custom [[Generator]].
+
+
+## Custom Generators
+
+A [[Generator]] produces an infinite sequence of values. The minimal interface is very simple:
+
+```c++
+concept Generator {
+  typedef ... result_type;
+  result_type operator() (size_t size);
+};
+```
+
