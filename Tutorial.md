@@ -65,7 +65,7 @@ Because of internal compiler errors with the latest version of Clang (03JAN2012)
 ac::check<std::vector<int>>(prop_reverse_t(), 100, ac::make_arbitrary<std::vector<int>>());
 ```
 
-The rest of the examples will pretend that these arguments can be deduced.
+The rest of the examples will pretend that these arguments can be defaulted.
 
 -----------
 
