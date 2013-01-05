@@ -43,6 +43,11 @@ return_type parameter_name(arg_type1, arg_type2)
   ```
 
 
+## Tutorial
+
+Get a quick introduction with the [[tutorial]].
+
+
 ## Primary Components
 
 - `[[check]]`
