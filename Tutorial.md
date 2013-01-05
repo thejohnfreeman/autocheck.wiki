@@ -1,6 +1,6 @@
 This tutorial mimics the one for [QuickCheck++](http://software.legiasoft.com/quickcheck/).
 
-The code here can be found in [tutorial/reverse.cpp](http://github.com/thejohnfreeman/autocheck/tree/master/tutorial/reverse.cpp).
+The examples here can be found in [the tutorial directory](http://github.com/thejohnfreeman/autocheck/tree/master/tutorial).
 
 
 ## Using AutoCheck
@@ -68,6 +68,8 @@ ac::check<std::vector<int>>(prop_reverse_t(), 100, ac::make_arbitrary<std::vecto
 The rest of the examples will pretend that these arguments can be deduced.
 
 -----------
+
+`check` will randomly generate test cases, starting small and growing larger, until either the desired number of tests pass or one fails.
 
 ```
 OK, passed 100 tests.
@@ -148,10 +150,27 @@ arb.at_most(2000);
 Arguments exhausted after 15 tests.
 ```
 
-This isn't helping much. What we really need is a custom [[Generator]].
+This isn't helping much. What we really need is preprocessing.
 
+
+## Preprocessing
+
+We can set a function to modify the randomly generated test case before it gets passed to the property:
+
+```c++
+arb.prep(
+    [] (int, std::vector<int>& xs) {
+      std::sort(xs.begin(), xs.end());
+    });
+```
+
+```
+OK, passed 100 tests.
+```
 
 ## Custom Generators
+
+As an alternative to preprocessing, we can define custom generators. They have the benefit of being more reusable, but they require a bit more code.
 
 A [[Generator]] produces an infinite sequence of values. The minimal interface is very simple:
 
@@ -188,7 +207,7 @@ ac::check<int, std::vector<int>>(prop_insert_sorted_t(), 100,
 OK, passed 100 tests.
 ```
 
-AutoCheck provides its own such generator for sorted vectors:
+AutoCheck actually provides a standard generator for sorted vectors:
 
 ```
 ac::check<int, std::vector<int>>(prop_insert_sorted_t(), 100,
@@ -196,3 +215,63 @@ ac::check<int, std::vector<int>>(prop_insert_sorted_t(), 100,
 ```
 
 AutoCheck also provides a few [[combinators | Generator]] to make it easier to build custom generators.
+
+
+## Inspecting Test Case Distribution
+
+When dealing with random test cases, we need to make sure we're hitting all the interesting cases. We can classify different test cases and have the distribution printed if they all pass.
+
+Classification is performed by a `[[classifier]]`:
+
+```c++
+ac::classifier<int, std::vector<int>> cls;
+```
+
+To begin, we can check whether a test case makes the property *trivial*. For sorted insertion, that occurs when the vector is empty:
+
+```c++
+cls.trivial(
+    [] (int, const std::vector<int>& xs) {
+      return xs.empty();
+    });
+```
+
+```text
+OK, passed 100 tests (2% trivial).
+```
+
+We can *tag* test cases too. The combination of tags on a test case form a *category*, and each category will be reported after the tests pass. The easiest way to tag a test case is to *collect* a value (that has an output stream operator):
+
+```c++
+cls.collect([] (int x, const std::vector<int>& xs) { return xs.size(); });
+```
+
+```text
+OK, passed 100 tests (2% trivial).
+2% 0.
+2% 1.
+2% 10.
+...
+```
+
+We can add tags for test cases that fit certain conditions:
+
+```c++
+cls.classify(
+    [] (int x, const std::vector<int>& xs) {
+       return xs.empty() || (x < xs.front());
+    }, "at-head");        
+cls.classify(
+    [] (int x, const std::vector<int>& xs) {
+      return xs.empty() || (xs.back() < x);
+    }, "at-tail");         
+```
+
+```text
+OK, passed 100 tests (2% trivial).
+2% 0, at-head, at-tail.
+2% 10.
+2% 12.
+...
+```
+
