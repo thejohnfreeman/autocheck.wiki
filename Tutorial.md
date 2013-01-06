@@ -54,25 +54,20 @@ To verify a property, pass it to `autocheck::check`. At minimum, a few things mu
 ac::check<std::vector<int>>(prop_reverse_t());
 ```
 
-### WARNING
-
-Because of internal compiler errors with the latest version of Clang (03JAN2012), I've had to explicitly pass the next two parameters:
-
-- The number of tests to perform.
-- The test case generator, a model of the [[Arbitrary]] concept.
-
-```c++
-ac::check<std::vector<int>>(prop_reverse_t(), 100, ac::make_arbitrary<std::vector<int>>());
-```
-
-The rest of the examples will pretend that these arguments can be defaulted.
-
------------
-
 `check` will randomly generate test cases, starting small and growing larger, until either the desired number of tests pass or one fails.
 
 ```
 OK, passed 100 tests.
+```
+
+By default, AutoCheck will run 100 tests. We can change that:
+
+```c++
+ac::check<std::vector<int>>(prop_reverse_t(), 300);
+```
+
+```
+OK, passed 300 tests.
 ```
 
 In case of failure, AutoCheck will display the counterexample:
@@ -124,7 +119,7 @@ Falsifiable, after 7 tests:
 (0, [3, 2, -2])
 ```
 
-The problem is that `insert_sorted` assumes its input is sorted, but the generator gives it random unsorted vectors. We can build an [[Arbitrary]] with a *premise* that will filter out inputs:
+The problem is that `insert_sorted` assumes its input is sorted, but the generator gives it random unsorted vectors. We can change the test case generator (a model of the [[Arbitrary]] concept) for a set of tests. With this method, we can add a *premise* that will filter out inputs:
 
 ```c++
 auto arb = ac::make_arbitrary<int, std::vector<int>>();
