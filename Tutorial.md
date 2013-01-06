@@ -91,7 +91,7 @@ Falsifiable, after 5 tests:
 ```
 
 
-## Specifying a Precondition
+## Preparing Test Cases
 
 Consider a function for inserting an element into a sorted vector:
 
@@ -145,12 +145,7 @@ arb.at_most(2000);
 Arguments exhausted after 15 tests.
 ```
 
-This isn't helping much. What we really need is preprocessing.
-
-
-## Preprocessing
-
-We can set a function to modify the randomly generated test case before it gets passed to the property:
+This isn't helping much. What we really need is preprocessing:
 
 ```c++
 arb.prep(
