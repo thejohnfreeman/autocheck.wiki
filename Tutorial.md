@@ -78,6 +78,7 @@ struct bad_prop_reverse_t {
   bool operator() (const Container& xs) const {
     Container ys(xs);
     std::reverse(ys.begin(), ys.end());
+    // Reversed only once!
     return xs == ys;
   }
 };
