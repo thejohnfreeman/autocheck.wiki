@@ -4,12 +4,12 @@ AutoCheck is a QuickCheck (and later, SmallCheck) clone for C++11.
 
 [[QuickCheck | http://www.cse.chalmers.se/~rjmh/QuickCheck/manual.html]] is a Haskell library for quickly and easily building unit tests. I will give a brief summary of it here, but if you need more detail, please consult the [[HaskellWiki | http://www.haskell.org/haskellwiki/Introduction_to_QuickCheck]].
 
-Unit tests are expressed as *properties*: functions that perform some computation and return the Boolean value of a post-condition. The arguments of the function form a *test case*. A canonical example tests that reversing a list twice preserves the original order of the list. In C++, it may be expressed like this:
+Unit tests are expressed as *properties*: functions that perform some computation and return the Boolean value of a post-condition. The arguments of the function form a *test case*. A canonical example of a property tests that reversing a list twice preserves the original order of the list. In C++, it may be expressed like this:
 
 ```c++
-template <typename T>
-bool reverse_prop(const vector<T>& xs) {
-  vector<T> ys(xs);
+template <typename Container>
+bool reverse_prop(const Container& xs) {
+  Container ys(xs);
   std::reverse(ys.begin(), ys.end());
   std::reverse(ys.begin(), ys.end());
   return ys == xs;
