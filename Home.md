@@ -34,7 +34,7 @@ I think I was able to make numerous improvements with C++11 features (lambdas, v
 The rest of this documentation follows some conventions:
 
 - Concepts are capitalized, proper nouns, e.g., [[Arbitrary]].
-- Type and function names are lowercase and formatted as code, e.g., `[[check]]` or `[[arbitrary]]`.
+- Type and function names are lowercase and formatted as code, e.g., [`check`](check) or [`arbitrary`](arbitrary).
 - Template type parameters model the concepts after which they are named, if any.
 - Several higher-order functions exist in this library. Any callable value (function pointer, function object, closure, etc.) can be passed. The parameter declarations for them will look like this:
 
