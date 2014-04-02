@@ -50,9 +50,9 @@ Get a quick introduction with the [[tutorial]].
 
 ## Primary Components
 
-- `[[check]]`
+- [`check`](check)
 - [[Arbitrary]]
 - [[Generator]]
 - [[Distribution]]
 - [[Classifier]]
-- `[[reporter]]`
+- [`reporter`](reporter)
