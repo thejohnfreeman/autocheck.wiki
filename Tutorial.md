@@ -124,9 +124,9 @@ The problem is that `insert_sorted` assumes its input is sorted, but the generat
 
 ```c++
 auto arb = ac::make_arbitrary<int, std::vector<int>>();
-arb.only_if(
+arb.discard_if(
     [] (int, const std::vector& xs) {
-      return std::is_sorted(xs.begin(), xs.end());
+      return !std::is_sorted(xs.begin(), xs.end());
     });
 ```
 
