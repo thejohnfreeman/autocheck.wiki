@@ -29,8 +29,8 @@ class arbitrary {
     bool operator() (value<result_type>& args);
 
     typedef bool (const typename Gens::result_type&...) premise_t;
-    arbitrary& only_if(const premise_t& pred);
-    arbitrary& at_most(size_t discards);
+    arbitrary& discard_if(const premise_t& pred);
+    arbitrary& discard_at_most(size_t discards);
     arbitrary& resize(size_t resizer(size_t));
 };
 ```
@@ -44,10 +44,10 @@ class arbitrary {
 - `typedef bool (const typename Gens::result_type&...) premise_t;`
   A premise evaluates some Boolean condition over the test case.
 
-- `arbitrary& only_if(const premise_t& pred);`
+- `arbitrary& discard_if(const premise_t& pred);`
   Discards test cases that don't satisfy the premise. Returns `*this` to allow chaining.
 
-- `arbitrary& at_most(size_t discards);`
+- `arbitrary& discard_at_most(size_t discards);`
   Limits the number of test cases that can be discarded. The default is 500.
 
 - `arbitrary& resize(size_t resizer(size_t));`
