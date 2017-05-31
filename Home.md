@@ -38,9 +38,9 @@ The rest of this documentation follows some conventions:
 - Template type parameters model the concepts after which they are named, if any.
 - Several higher-order functions exist in this library. Any callable value (function pointer, function object, closure, etc.) can be passed. The parameter declarations for them will look like this:
 
-  ```c++
+```c++
 return_type parameter_name(arg_type1, arg_type2)
-  ```
+```
 
 
 ## Tutorial
