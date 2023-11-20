@@ -38,7 +38,14 @@ struct prop_reverse_t {
 };
 ```
 
-... or even a closure built from a lambda expression.
+... or even a closure built from a lambda expression:
+
+
+```c++
+auto prop_reverse_l = [] (const auto& xs) {
+  return prop_reverse_f(xs);
+};
+```
 
 Properties can take arguments by `const` or non-`const` reference. Function objects can have `const` or non-`const` function-call operators.
 
