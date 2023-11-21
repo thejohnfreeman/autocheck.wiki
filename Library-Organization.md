@@ -5,8 +5,8 @@
         Main components:
         - **generator.hpp** : [[Generator]]
         - **arbitrary.hpp** : [[Arbitrary]]
-        - **reporter.hpp** : `[[reporter]]`
-        - **check.hpp** : `[[check]]`
+        - **reporter.hpp** : [[reporter]]
+        - **check.hpp** : [[check]]
 
         Utility:
         - **value.hpp** : A generic value wrapper. The wrapped type does not need
